@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In My Race - Home</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-person-running"></i> In My Race
+            </div>
+            <div class="nav-links">
+                <button id="login-btn" class="btn btn-primary" onclick="window.location.href='dashboard.html'">
+                    <i class="fa-brands fa-strava"></i> Connect with Strava
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- View: Landing -->
+    <section id="view-landing" class="view active">
+        <div class="hero-section">
+            <div class="container">
+                <h1 class="hero-title">Running is a <span class="gradient-text">Game</span></h1>
+                <p class="hero-subtitle">Turn your dead running records into a living growth asset.</p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary btn-lg" onclick="window.location.href='dashboard.html'">
+                        Start Your Season
+                    </button>
+                </div>
+                <div class="hero-visual">
+                    <div class="mock-chart-container">
+                        <div class="mock-bar" style="height: 40%"></div>
+                        <div class="mock-bar" style="height: 60%"></div>
+                        <div class="mock-bar" style="height: 50%"></div>
+                        <div class="mock-bar" style="height: 80%"></div>
+                        <div class="mock-bar active" style="height: 95%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

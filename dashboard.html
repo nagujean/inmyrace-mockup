@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In My Race - Dashboard</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-person-running"></i> In My Race
+            </div>
+            <div class="nav-links">
+                <span id="user-credits" class="badge"><i class="fa-solid fa-coins"></i> 3 Credits</span>
+                <div id="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Runner&background=random" alt="Profile" class="avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- View: Dashboard -->
+    <section id="view-dashboard" class="view active">
+        <div class="container">
+            <header class="dashboard-header">
+                <div>
+                    <h2>My Running Asset</h2>
+                    <p class="text-secondary">Your growth trajectory over time</p>
+                </div>
+                <div class="time-filters">
+                    <button class="filter-btn active">1M</button>
+                    <button class="filter-btn">3M</button>
+                    <button class="filter-btn">1Y</button>
+                    <button class="filter-btn">ALL</button>
+                </div>
+            </header>
+
+            <!-- Main Asset Chart -->
+            <div class="card chart-card">
+                <canvas id="assetChart"></canvas>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="activities-section">
+                <h3>Recent Activities</h3>
+                <div class="activity-list" id="activity-list">
+                    <!-- Static List for now, or injected via JS -->
+                    <div class="activity-item" onclick="window.location.href='popup.html'">
+                        <div class="act-icon">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <div class="act-info">
+                            <h4>Morning Run</h4>
+                            <span class="act-meta">Today • 5.2 km • 5:30 /km</span>
+                        </div>
+                        <div class="act-status">
+                            <span class="status-badge done"><i class="fa-solid fa-check"></i> Done</span>
+                        </div>
+                    </div>
+                    <div class="activity-item" onclick="window.location.href='popup.html'">
+                        <div class="act-icon">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <div class="act-info">
+                            <h4>Interval Training</h4>
+                            <span class="act-meta">Yesterday • 7.0 km • 4:45 /km</span>
+                        </div>
+                        <div class="act-status">
+                            <span class="status-badge pending">Analyze</span>
+                        </div>
+                    </div>
+                    <div class="activity-item" onclick="window.location.href='popup.html'">
+                        <div class="act-icon">
+                            <i class="fa-solid fa-person-running"></i>
+                        </div>
+                        <div class="act-info">
+                            <h4>Long Slow Distance</h4>
+                            <span class="act-meta">2 days ago • 15.0 km • 6:15 /km</span>
+                        </div>
+                        <div class="act-status">
+                            <span class="status-badge pending">Analyze</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

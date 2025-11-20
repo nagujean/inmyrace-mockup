@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In My Race - Analysis Request</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific overrides for standalone popup */
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: var(--bg-primary);
+        }
+
+        .popup-container {
+            width: 100%;
+            max-width: 500px;
+            margin: 2rem;
+        }
+
+        .close-btn {
+            display: block;
+            /* Ensure it's visible if we want a 'back' function */
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="popup-container">
+        <div class="card">
+            <div class="modal-header">
+                <h3>Analyze Run</h3>
+                <button class="close-btn" onclick="window.location.href='dashboard.html'"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="selected-activity-summary">
+                    <span class="badge-date">Today</span>
+                    <h4>Morning Run in the Park</h4>
+                    <div class="stats-row">
+                        <span><i class="fa-solid fa-route"></i> 5.2 km</span>
+                        <span><i class="fa-solid fa-stopwatch"></i> 5:30 /km</span>
+                    </div>
+                </div>
+
+                <div class="context-section">
+                    <label>Your Question (Context Injection)</label>
+                    <textarea placeholder="e.g., My left knee felt a bit weird at 3km. Is my form okay?"
+                        rows="3"></textarea>
+                </div>
+
+                <div class="profile-accordion">
+                    <div class="accordion-header" onclick="app.toggleAccordion(this)">
+                        <span><i class="fa-solid fa-user-doctor"></i> Runner Profile Context</span>
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-body hidden">
+                        <div class="form-group">
+                            <label>Injury Status</label>
+                            <select>
+                                <option>Healthy</option>
+                                <option selected>Recovering (Left Knee)</option>
+                                <option>Injured</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Current Goal</label>
+                            <input type="text" value="Sub-4 Marathon">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="cost-info">
+                    <i class="fa-solid fa-coins"></i> Cost: 1 Credit
+                </div>
+                <button class="btn btn-primary" onclick="app.startAnalysis()">
+                    Run Analysis
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

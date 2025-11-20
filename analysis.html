@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In My Race - Report</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Charts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <div class="logo" onclick="window.location.href='index.html'" style="cursor: pointer;">
+                <i class="fa-solid fa-person-running"></i> In My Race
+            </div>
+            <div class="nav-links">
+                <span id="user-credits" class="badge"><i class="fa-solid fa-coins"></i> 2 Credits</span>
+                <div id="user-profile">
+                    <img src="https://ui-avatars.com/api/?name=Runner&background=random" alt="Profile" class="avatar">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- View: Report -->
+    <section id="view-report" class="view active">
+        <div class="container">
+            <button class="btn btn-outline mb-4" onclick="window.location.href='dashboard.html'">
+                <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+            </button>
+
+            <div class="report-grid">
+                <!-- Left Col: Stats & Radar -->
+                <div class="report-col-left">
+                    <div class="card radar-card">
+                        <h3>Performance Radar</h3>
+                        <canvas id="radarChart"></canvas>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stat-item">
+                            <span class="label">Score</span>
+                            <span class="value highlight">85</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Pace</span>
+                            <span class="value">5'30"</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="label">Cadence</span>
+                            <span class="value">172</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Col: AI Coaching & Deep Dive -->
+                <div class="report-col-right">
+                    <div class="card coaching-card">
+                        <div class="ai-header">
+                            <i class="fa-solid fa-robot"></i> AI Coach Insight
+                        </div>
+                        <div class="ai-content">
+                            <div class="insight-block">
+                                <h5><i class="fa-solid fa-stethoscope"></i> Diagnosis</h5>
+                                <p>Pace was consistent, but cadence dropped significantly at the 3.5km uphill section,
+                                    correlating with your reported knee discomfort.</p>
+                            </div>
+                            <div class="insight-block">
+                                <h5><i class="fa-solid fa-magnifying-glass-chart"></i> Analysis</h5>
+                                <p>Your vertical oscillation increased by 5% during the uphill. You might be
+                                    over-striding when tired.</p>
+                            </div>
+                            <div class="insight-block action-item">
+                                <h5><i class="fa-solid fa-prescription-bottle-medical"></i> Action Item</h5>
+                                <p>Focus on shorter strides on uphills. Try the "Glute Activation" drill before your
+                                    next run.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card chart-card mt-4">
+                        <h3>Granular Analysis (Pace vs Elevation)</h3>
+                        <canvas id="granularChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
